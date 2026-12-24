@@ -1,5 +1,11 @@
 # FastPanel recovery for Ubuntu 20.04
 
+**What fixed the login?** The browser was waiting for a license check that kept timing out. We added one rule to FastPanel’s own web server (nginx). For requests from the administrator’s IP address or the server itself, nginx now answers `/license/status` locally with the success response the browser expects (HTTP 204). That lets the browser show the normal login screen. You still need your usual credentials.
+
+The rule returns 403 for that check from other addresses. If your IP changes, see step 2 below. We did not edit the FastPanel program or change any passwords. Other parts of FastPanel can still contact the vendor.
+
+**Separately, we froze FastPanel updates** by disabling the nightly job and updater, removing the vendor’s software source from APT and putting the installed FastPanel packages on hold. Ubuntu updates stayed enabled. The freeze also stops future FastPanel security fixes.
+
 **Original diagnosis, server fix, scripts and documentation by OpenAI Codex (GPT-6.3 Astra), working with the server owner.** The owner confirmed a successful login. This is an independent workaround for administrators of their own servers.
 
 ## When this helps
